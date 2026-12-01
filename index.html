@@ -73,8 +73,44 @@
 </head>
 <body>
 
-  <h1>Buscador de Cartones</h1>
-  <p>Ingresa el número de tu cartón para jugarlo</p>
+<h1>Buscador de Cartones</h1>
+
+<!-- REGLAS Y COMO JUGAR -->
+<div class="instrucciones">
+  <button class="btn-instrucciones" type="button"
+    onclick="mostrarInstrucciones()">
+    📖 REGLAS Y CÓMO JUGAR ▼
+  </button>
+
+  <div id="contenido-instrucciones"
+       class="contenido-instrucciones">
+
+    <h3>🎯 ¿Cómo jugar?</h3>
+
+    <p><strong>1.</strong> Ingresa el número de tu cartón y presiona Buscar.</p>
+
+    <p><strong>2.</strong> Observa los números de tu cartón.</p>
+
+    <p><strong>3.</strong> Cuando anuncien un número, búscalo y tócalo para marcarlo.</p>
+
+    <p><strong>4.</strong> La casilla central PL es gratuita y ya está marcada.</p>
+
+    <p><strong>5.</strong> Completa la combinación ganadora y avisa al organizador.</p>
+
+    <h3>📋 Reglas del Bingo</h3>
+
+    <p>• Marca solamente los números anunciados.</p>
+    <p>• Mantente atento durante toda la partida.</p>
+    <p>• Utiliza tu cartón correspondiente.</p>
+    <p>• El organizador verificará los números ganadores.</p>
+
+    <h3>🏆 ¡Mucha suerte!</h3>
+    <p>¡Diviértete y disfruta del juego!</p>
+
+  </div>
+</div>
+
+<p>Ingresa el número de tu cartón para jugarlo</p>
 
   <div class="search-box">
     <input type="number" id="numCarton" placeholder="Ejemplo: 56" min="1" max="5000">
