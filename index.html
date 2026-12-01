@@ -1,16 +1,18 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Buscador de Cartones de Bingo</title>
+
   <style>
-    body { 
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
-      text-align: center; 
-      color: #f8fafc; 
-      margin: 0; 
-      padding: 15px 10px; 
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      text-align: center;
+      color: #f8fafc;
+      margin: 0;
+      padding: 15px 10px;
       background-color: #0d1b3e;
       background-image: url('1000050238.png');
       background-position: center center;
@@ -18,116 +20,400 @@
       background-size: cover;
       background-attachment: fixed;
     }
-    
-    h1 { color: #facc15; margin-bottom: 5px; font-size: 1.8rem; text-shadow: 0 2px 4px rgba(0,0,0,0.8); }
-    p { margin-top: 0; color: #cbd5e1; font-size: 0.95rem; text-shadow: 0 1px 3px rgba(0,0,0,0.8); }
-    
-    .search-box { 
-      margin: 15px auto; 
-      max-width: 320px; 
-      display: flex; 
-      flex-direction: column; 
-      gap: 10px; 
+
+    h1 {
+      color: #facc15;
+      margin-bottom: 5px;
+      font-size: 1.8rem;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+    }
+
+    p {
+      margin-top: 0;
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+    }
+
+    /* BOTONES DE REGLAS Y COMO JUGAR */
+
+    .menu-informacion {
+      display: flex;
+      gap: 10px;
+      max-width: 320px;
+      margin: 5px auto 12px;
+      padding: 0 5px;
+    }
+
+    .boton-reglas,
+    .boton-jugar {
+      flex: 1;
+      min-height: 48px;
+      padding: 9px 5px;
+      border: none;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.35);
+    }
+
+    .boton-reglas {
+      background: #facc15;
+      color: #172554;
+    }
+
+    .boton-jugar {
+      background: #38bdf8;
+      color: #082f49;
+    }
+
+    /* VENTANAS DE INFORMACION */
+
+    .ventana-info {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0,0,0,0.85);
+      padding: 12px;
+      box-sizing: border-box;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .contenido-info {
+      background: #ffffff;
+      color: #172033;
+      width: 100%;
+      max-width: 500px;
+      margin: 10px auto;
+      padding: 20px;
+      box-sizing: border-box;
+      border-radius: 15px;
+      text-align: left;
+      box-shadow: 0 5px 25px rgba(0,0,0,0.5);
+    }
+
+    .contenido-info h2 {
+      color: #1d4ed8;
+      text-align: center;
+      font-size: 1.4rem;
+      line-height: 1.4;
+      margin-top: 5px;
+    }
+
+    .contenido-info h3 {
+      color: #15803d;
+      text-align: center;
+      font-size: 1.3rem;
+    }
+
+    .contenido-info p {
+      color: #172033;
+      font-size: 1.08rem;
+      line-height: 1.75;
+      text-shadow: none;
+      margin: 15px 0;
+    }
+
+    .contenido-info strong {
+      color: #b91c1c;
+    }
+
+    .cerrar-info {
+      display: block;
+      width: 100%;
+      padding: 15px;
+      margin-bottom: 15px;
+      border: none;
+      border-radius: 10px;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* BUSCADOR */
+
+    .search-box {
+      margin: 15px auto;
+      max-width: 320px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
       background: rgba(30, 41, 59, 0.92);
       padding: 15px;
       border-radius: 12px;
       border: 1px solid #334155;
     }
-    .search-box input { 
-      width: 100%; 
-      box-sizing: border-box;
-      padding: 12px; 
-      font-size: 1.1rem; 
-      border: 2px solid #334155; 
-      border-radius: 8px; 
-      background: #1e293b; 
-      color: #fff; 
-      outline: none; 
-      text-align: center; 
-    }
-    .search-box input:focus { border-color: #38bdf8; }
-    .search-box button { 
+
+    .search-box input {
       width: 100%;
       box-sizing: border-box;
-      padding: 12px; 
-      font-size: 1.1rem; 
-      font-weight: bold; 
-      border: none; 
-      border-radius: 8px; 
-      background: #38bdf8; 
-      color: #0f172a; 
-      cursor: pointer; 
+      padding: 12px;
+      font-size: 1.1rem;
+      border: 2px solid #334155;
+      border-radius: 8px;
+      background: #1e293b;
+      color: #fff;
+      outline: none;
+      text-align: center;
     }
 
-    .card-title { font-size: 1.3rem; font-weight: bold; color: #f8fafc; margin: 15px 0 5px 0; text-shadow: 0 2px 4px rgba(0,0,0,0.8); }
-    
-    .card { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; max-width: 360px; margin: 10px auto; background: rgba(30, 41, 59, 0.95); padding: 12px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); border: 1px solid #334155; }
-    .cell { background: #334155; border: 1px solid #475569; padding: 14px 2px; font-weight: bold; font-size: 1.1rem; cursor: pointer; user-select: none; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #fff; }
-    .cell.header { background: #facc15; color: #0f172a; font-size: 1.3rem; font-weight: 900; border: none; cursor: default; }
-    .cell.marked { background: #ef4444 !important; color: #fff !important; border-color: #dc2626 !important; border-radius: 50%; }
-    .cell.free { background: #22c55e; color: #fff; font-size: 1.7rem; border: none; }
-    
-    .actions { margin-top: 15px; }
-    .btn-reset { background: #475569; color: #fff; border: none; padding: 8px 16px; font-size: 0.9rem; border-radius: 6px; cursor: pointer; }
+    .search-box input:focus {
+      border-color: #38bdf8;
+    }
+
+    .search-box button {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      background: #38bdf8;
+      color: #0f172a;
+      cursor: pointer;
+    }
+
+    /* CARTONES */
+
+    .card-title {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #f8fafc;
+      margin: 15px 0 5px 0;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+    }
+
+    .card {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      max-width: 360px;
+      margin: 10px auto;
+      background: rgba(30, 41, 59, 0.95);
+      padding: 12px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      border: 1px solid #334155;
+    }
+
+    .cell {
+      background: #334155;
+      border: 1px solid #475569;
+      padding: 14px 2px;
+      font-weight: bold;
+      font-size: 1.1rem;
+      cursor: pointer;
+      user-select: none;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+
+    .cell.header {
+      background: #facc15;
+      color: #0f172a;
+      font-size: 1.3rem;
+      font-weight: 900;
+      border: none;
+      cursor: default;
+    }
+
+    .cell.marked {
+      background: #ef4444 !important;
+      color: #fff !important;
+      border-color: #dc2626 !important;
+      border-radius: 50%;
+    }
+
+    .cell.free {
+      background: #22c55e;
+      color: #fff;
+      font-size: 1.7rem;
+      border: none;
+    }
+
+    .actions {
+      margin-top: 15px;
+    }
+
+    .btn-reset {
+      background: #475569;
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      font-size: 0.9rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    /* AJUSTES PARA CELULARES */
+
+    @media (max-width: 400px) {
+      .boton-reglas,
+      .boton-jugar {
+        font-size: 0.85rem;
+        min-height: 46px;
+      }
+
+      .contenido-info {
+        padding: 16px;
+      }
+
+      .contenido-info p {
+        font-size: 1.05rem;
+      }
+    }
+
   </style>
 </head>
+
 <body>
 
-<h1>Buscador de Cartones</h1>
+  <!-- BOTONES SUPERIORES -->
 
-<!-- REGLAS Y COMO JUGAR -->
-<div class="instrucciones">
-  <button class="btn-instrucciones" type="button"
-    onclick="mostrarInstrucciones()">
-    📖 REGLAS Y CÓMO JUGAR ▼
-  </button>
+  <div class="menu-informacion">
 
-  <div id="contenido-instrucciones"
-       class="contenido-instrucciones">
+    <button class="boton-reglas" type="button"
+      onclick="abrirInformacion('ventana-reglas')">
+      📖 REGLAS
+    </button>
 
-    <h3>🎯 ¿Cómo jugar?</h3>
-
-    <p><strong>1.</strong> Ingresa el número de tu cartón y presiona Buscar.</p>
-
-    <p><strong>2.</strong> Observa los números de tu cartón.</p>
-
-    <p><strong>3.</strong> Cuando anuncien un número, búscalo y tócalo para marcarlo.</p>
-
-    <p><strong>4.</strong> La casilla central PL es gratuita y ya está marcada.</p>
-
-    <p><strong>5.</strong> Completa la combinación ganadora y avisa al organizador.</p>
-
-    <h3>📋 Reglas del Bingo</h3>
-
-    <p>• Marca solamente los números anunciados.</p>
-    <p>• Mantente atento durante toda la partida.</p>
-    <p>• Utiliza tu cartón correspondiente.</p>
-    <p>• El organizador verificará los números ganadores.</p>
-
-    <h3>🏆 ¡Mucha suerte!</h3>
-    <p>¡Diviértete y disfruta del juego!</p>
+    <button class="boton-jugar" type="button"
+      onclick="abrirInformacion('ventana-jugar')">
+      🎯 CÓMO JUGAR
+    </button>
 
   </div>
-</div>
 
-<p>Ingresa el número de tu cartón para jugarlo</p>
+  <!-- TITULO -->
 
-  <div class="search-box">
-    <input type="number" id="numCarton" placeholder="Ejemplo: 56" min="1" max="5000">
-    <button type="button" onclick="buscarCarton()">Buscar</button>
-  </div>
+  <h1>Buscador de Cartones</h1>
 
-  <div id="contenido-carton" style="display: none;">
-    <div class="card-title" id="titulo-carton">Cartón #--</div>
-    <div id="bingo-card" class="card"></div>
-    <div class="actions">
-      <button class="btn-reset" type="button" onclick="limpiarMarcas()">Limpiar Marcas</button>
+  <p>Ingresa el número de tu cartón para jugarlo</p>
+
+  <!-- VENTANA DE REGLAS -->
+
+  <div id="ventana-reglas" class="ventana-info">
+
+    <div class="contenido-info">
+
+      <button class="cerrar-info" type="button"
+        onclick="cerrarInformacion('ventana-reglas')">
+        ✖ CERRAR
+      </button>
+
+      <h2>📖 REGLAS DEL SORTEO</h2>
+
+      <p>No tomamos en cuenta mensajes editados. Si te equivocaste al escribir, puedes eliminar el msj o escribir de nuevo.</p>
+
+      <p>Al comenzar el sorteo está prohibido enviar cualquier tipo de mensaje o sticker al grupo. Solo escribir para cantar Bingo (No anulamos Cartones, pero evita interrumpir, si escribes por error puedes eliminar rápido tu mensaje).</p>
+
+      <p>Si cantas Bingo incorrectamente, tu Cartón no participa para ese premio.</p>
+
+      <p>Al cantar Bingo debes indicar número de cartón y si es línea, figura o cartón lleno (1 minuto máximo después de cantarlo).</p>
+
+      <p>Los Bingos son válidos solo con la última bola cantada. Si se pasa al siguiente número no será válido.</p>
+
+      <p>Si 2 o más jugadores cantan Bingo con una misma bola, se repartirá el premio en partes iguales.</p>
+
+      <p>Si varios jugadores cantan Bingo con La Ñapa, solo se entregará un cartón a los primeros 2 jugadores que canten Bingo correctamente (nos guiamos según el orden que lleguen los mensajes a nuestro chat).</p>
+
+      <p>No nos hacemos responsables por participantes ausentes al momento del sorteo, fallas de internet, electricidad, batería, etc. Tome sus precauciones al momento de jugar.</p>
+
+      <p>No nos hacemos responsables por Bingos no cantados a tiempo.</p>
+
+      <p>Si por algún motivo no puede jugar y desea retirar sus cartones, únicamente puede hacerlo antes de enviar la lista final.</p>
+
+      <p>No hacemos reembolsos! Si hiciste un pago y no puedes jugar por el motivo que sea, tendrás 1 semana desde el dia que se hizo el pago para utilizar ese saldo en el juego. Pasado ese tiempo el saldo estará caducado. Recuerda enviar los 4 últimos dígitos de la referencia y la fecha en la que hiciste el pago cuando vayas a usarlo!</p>
+
+      <p>Al finalizar el sorteo, los ganadores deben enviar sus datos de pago movil por privado a la administradora para cobrar su premio!</p>
+
+      <p>El grupo es para jugar y divertirnos, no aceptamos peleas, insultos, malos tratos, etc. Cualquier reclamo, queja o sugerencia deben hacerlo directamente al chat privado de los administradores.</p>
+
+      <h3>🍀 ¡BUENA SUERTE PARA TODOS!</h3>
+
     </div>
   </div>
 
+  <!-- VENTANA COMO JUGAR -->
+
+  <div id="ventana-jugar" class="ventana-info">
+
+    <div class="contenido-info">
+
+      <button class="cerrar-info" type="button"
+        onclick="cerrarInformacion('ventana-jugar')">
+        ✖ CERRAR
+      </button>
+
+      <h2>🎯 ¿CÓMO PARTICIPAR?</h2>
+
+      <p>Enviar por el grupo capture de pago, indicando los números que desea jugar o si quiere que sean asignados al azar.</p>
+
+      <p>Si el número escogido no está disponible, puede escoger otro número, de llenarse la lista y no haber escogido otro numero, queda pendiente para otra ronda.</p>
+
+      <p>Los números se van asignando en el orden que la administradora reciba los mensajes en el grupo. No apartamos números ni recibimos comprobantes de pago por chat privado, todo se maneja en orden por el grupo.</p>
+
+      <p>El juego se inicia al venderse todos los números. Esperamos aproximadamente 10 minutos para que todos alisten sus cartones.</p>
+
+      <p>Al comprar un cartón participas por todos los premios del sorteo. Si un jugador canta línea, figura o bingo, el sorteo no se reinicia. <strong>NO BORRES LOS NÚMEROS MARCADOS! Es un solo sorteo corrido.</strong></p>
+
+    </div>
+  </div>
+
+  <!-- BUSCADOR DE CARTONES -->
+
+  <div class="search-box">
+
+    <input type="number" id="numCarton"
+      placeholder="Ejemplo: 56" min="1" max="5000">
+
+    <button type="button" onclick="buscarCarton()">Buscar</button>
+
+  </div>
+
+  <!-- CARTON -->
+
+  <div id="contenido-carton" style="display: none;">
+
+    <div class="card-title" id="titulo-carton">Cartón #--</div>
+
+    <div id="bingo-card" class="card"></div>
+
+    <div class="actions">
+      <button class="btn-reset" type="button"
+        onclick="limpiarMarcas()">Limpiar Marcas</button>
+    </div>
+
+  </div>
+
   <script>
+
+    /* FUNCIONES DE LAS VENTANAS */
+
+    function abrirInformacion(id) {
+      document.getElementById(id).style.display = "block";
+      document.body.style.overflow = "hidden";
+    }
+
+    function cerrarInformacion(id) {
+      document.getElementById(id).style.display = "none";
+      document.body.style.overflow = "";
+    }
+
+    /* FUNCIONES ORIGINALES DEL BINGO */
+
     function pseudoRandom(seed) {
       let value = seed;
+
       return function() {
         value = (value * 9301 + 49297) % 233280;
         return value / 233280;
@@ -148,9 +434,11 @@
 
       const rng = pseudoRandom(numero);
       const container = document.getElementById("bingo-card");
+
       container.innerHTML = "";
 
       const headers = ['B', 'I', 'N', 'G', 'O'];
+
       headers.forEach(h => {
         const div = document.createElement("div");
         div.className = "cell header";
@@ -167,37 +455,59 @@
       ];
 
       for (let fila = 0; fila < 5; fila++) {
+
         for (let col = 0; col < 5; col++) {
+
           const cell = document.createElement("div");
           cell.className = "cell";
 
           if (fila === 2 && col === 2) {
+
             cell.innerText = "PL";
             cell.classList.add("free", "marked");
+
           } else {
+
             cell.innerText = columnas[col][fila];
+
             cell.onclick = function() {
               this.classList.toggle("marked");
             };
+
           }
+
           container.appendChild(cell);
         }
       }
     }
 
     function obtenerNumerosSemilla(min, max, cantidad, rng) {
+
       const numeros = [];
+
       while (numeros.length < cantidad) {
+
         const num = Math.floor(rng() * (max - min + 1)) + min;
-        if (!numeros.includes(num)) numeros.push(num);
+
+        if (!numeros.includes(num)) {
+          numeros.push(num);
+        }
       }
+
       return numeros;
     }
 
     function limpiarMarcas() {
-      const celdas = document.querySelectorAll(".cell:not(.header):not(.free)");
-      celdas.forEach(celda => celda.classList.remove("marked"));
+
+      const celdas = document.querySelectorAll(
+        ".cell:not(.header):not(.free)"
+      );
+
+      celdas.forEach(celda => {
+        celda.classList.remove("marked");
+      });
     }
+
   </script>
 
 </body>
